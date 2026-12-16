@@ -2,7 +2,7 @@
 
 > Formula from winning Stellar Hacks BUIDLs: one-sentence promise → how it
 > works → architecture/technical proof → vision/developer reuse.
-> Fill the two named blanks (live demo URL, YouTube embed) at submit time.
+> Live demo URL and YouTube embed filled 16 Dec 2026; paste-ready.
 > Submit target 28 Dec 2026; deadline 29 Dec 2026 21:00 WAT.
 
 ---
@@ -14,7 +14,7 @@ contract holds the pot, members borrow against their upcoming payout, and
 every on-time contribution builds a portable on-chain credit score.
 
 **Live demo:** https://scovic-cyber.github.io/orbitajo/
-**Demo video:** _[BLANK: YouTube embed]_
+**Demo video:** https://youtu.be/I6N-YoJE1xw
 **Contract (testnet):** `CATXPOIPVUDR3OGQMGPQMYQGHB5356GE32D45T3IQWIPAMAZGVY5AHF6`
 https://stellar.expert/explorer/testnet/contract/CATXPOIPVUDR3OGQMGPQMYQGHB5356GE32D45T3IQWIPAMAZGVY5AHF6
 **Repo:** https://github.com/Scovic-cyber/orbitajo

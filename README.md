@@ -24,7 +24,7 @@ No code predates the hackathon; nothing was reused from a previous project.
 | Tests | **10 unit tests passing** (`cargo test`) |
 | Live demo | [https://scovic-cyber.github.io/orbitajo/](https://scovic-cyber.github.io/orbitajo/) |
 | Repo | [https://github.com/Scovic-cyber/orbitajo](https://github.com/Scovic-cyber/orbitajo) |
-| Demo video | _[BLANK: YouTube embed — recorded after the judge path below is verified]_ |
+| Demo video | [OrbitAjo — Borrow against your future ajo pot](https://youtu.be/I6N-YoJE1xw) (74s, Nigerian voice) |
 
 Full seed run with every transaction hash: [`docs/seed-run.log`](docs/seed-run.log).
 

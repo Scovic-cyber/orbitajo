@@ -15,9 +15,9 @@ Judging: Working product 30 · Innovation 25 · Market fit 25 · Code quality 20
 | Contract IDs / tx hashes | README proof table + `docs/seed-run.log` | ✅ |
 | Judge run instructions from fresh clone | README quickstart + `make demo` (one command) | ✅ fresh-clone audit 16 Dec 2026: clone 0.1s + `cargo test` 3m26s (10/10) + `make demo` 4m58s = ~8m24s total on this VM (warm cargo registry; cold cache adds download time) |
 | Seeded demo data with expected results | 3 circles, 5 members, README expected scores/pots | ✅ verified against on-chain readback |
-| Demo video (optional, include anyway) | Script in `docs/demo-video-script.md` | ⏳ **BLANK: record + YouTube embed** |
+| Demo video (optional, include anyway) | https://youtu.be/I6N-YoJE1xw | ✅ published 16 Dec 2026 (74s, male Nigerian voice, àjọ pronounced ah-jaw; public + embeddable, verified via oEmbed) |
 | Live demo link | https://scovic-cyber.github.io/orbitajo/ (GitHub Pages) | ✅ live 16 Dec 2026 |
-| BUIDL text | `BUIDL.md` paste-ready | ✅ (fill demo-video blank at submit) |
+| BUIDL text | `BUIDL.md` paste-ready | ✅ demo-video link filled 16 Dec 2026 |
 | Submit BUIDL before deadline | DoraHacks Submit Build | ⏳ Michael submits, target 28 Dec |
 | KYC + Stellar wallet if wins | Didit ID + wallet address | ⏳ only if placed |
 
