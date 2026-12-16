@@ -18,7 +18,7 @@ Judging: Working product 30 · Innovation 25 · Market fit 25 · Code quality 20
 | Demo video (optional, include anyway) | https://youtu.be/I6N-YoJE1xw | ✅ published 16 Dec 2026 (74s, male Nigerian voice, àjọ pronounced ah-jaw; public + embeddable, verified via oEmbed) |
 | Live demo link | https://scovic-cyber.github.io/orbitajo/ (GitHub Pages) | ✅ live 16 Dec 2026 |
 | BUIDL text | `BUIDL.md` paste-ready | ✅ demo-video link filled 16 Dec 2026 |
-| Submit BUIDL before deadline | DoraHacks Submit Build | ⏳ Michael submits, target 28 Dec |
+| Submit BUIDL before deadline | https://dorahacks.io/build/54979 | ✅ submitted 16 Dec 2026 ~15:16 WAT, under review (early, ahead of 28 Dec target) |
 | KYC + Stellar wallet if wins | Didit ID + wallet address | ⏳ only if placed |
 
 ## Unverified / honest gaps
