@@ -1,0 +1,15 @@
+[package]
+name = "orbitajo"
+version = "0.1.0"
+edition = "2021"
+description = "OrbitAjo: ajo/esusu rotating savings circles with micro-loan escrow and on-chain credit scores on Stellar Soroban"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }

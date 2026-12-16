@@ -1,0 +1,9 @@
+/target
+**/target
+# Disposable testnet demo keys — never commit secrets
+*.secret
+*.seed
+keys/
+.stellar/
+.env
+node_modules/

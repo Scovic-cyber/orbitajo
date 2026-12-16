@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrbitAjo — Borrow against your future ajo pot</title>
+<meta name="description" content="Ajo/esusu rotating savings on Stellar: borrow against your upcoming payout, build a portable on-chain credit score.">
+<style>
+  :root{--bg:#0b1020;--card:#141b33;--ink:#eef1ff;--mut:#9aa6c7;--acc:#ffb020;--grn:#2fd08c;--red:#ff6b6b;--line:#26305a}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{padding:2.2rem 1.2rem 1rem;max-width:1060px;margin:auto}
+  h1{font-size:2.4rem;margin:.2rem 0} h1 span{color:var(--acc)}
+  .promise{font-size:1.15rem;color:var(--mut);max-width:46rem;line-height:1.55}
+  .badges{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+  .badge{border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;font-size:.85rem;color:var(--mut)}
+  .badge b{color:var(--ink)} a{color:var(--acc)}
+  main{max-width:1060px;margin:auto;padding:1rem 1.2rem 3rem}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin:1rem 0 2rem}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem}
+  .step b{color:var(--acc)} .step p{color:var(--mut);font-size:.92rem;line-height:1.45;margin:.4rem 0 0}
+  h2{margin:2rem 0 .4rem} .sub{color:var(--mut);margin:0 0 1rem}
+  .circles{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
+  .circle{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem}
+  .circle h3{margin:.1rem 0 .3rem} .state{font-size:.8rem;color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
+  .stats{display:flex;gap:1rem;flex-wrap:wrap;margin:.7rem 0;color:var(--mut);font-size:.9rem}
+  .stats b{color:var(--ink);font-size:1.05rem}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  td,th{padding:.38rem .3rem;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--mut);font-weight:600}
+  .score{font-weight:700} .up{color:var(--grn)} .down{color:var(--red)}
+  .tag{font-size:.72rem;border-radius:6px;padding:.12rem .45rem;background:#1d2749;color:var(--mut)}
+  .tag.loan{background:#3a2c07;color:var(--acc)} .tag.def{background:#3d1420;color:var(--red)}
+  .note{background:#101736;border:1px dashed var(--line);border-radius:14px;padding:1rem;color:var(--mut);line-height:1.55}
+  code{background:#0d1430;padding:.1rem .35rem;border-radius:6px;word-break:break-all}
+  footer{max-width:1060px;margin:auto;padding:0 1.2rem 2.5rem;color:var(--mut);font-size:.9rem;line-height:1.6}
+  #live-status{font-size:.9rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <div class="state">Stellar Hacks: Full Orbit · Testnet</div>
+  <h1>Orbit<span>Ajo</span></h1>
+  <p class="promise">Your ajo pot, without trusting one person to hold it. Members save together in a rotating circle enforced by a Soroban contract — and for the first time, you can <b style="color:var(--ink)">borrow against your upcoming payout</b> while every on-time contribution builds a <b style="color:var(--ink)">portable on-chain credit score</b>.</p>
+  <div class="badges" id="badges"></div>
+  <p id="live-status">Showing seeded testnet demo data. Checking the live contract…</p>
+</header>
+<main>
+  <div class="steps">
+    <div class="step"><b>1 · Join + lock collateral</b><p>Join a circle and lock a small collateral bond. It is what makes defaulting expensive — and the circle safe.</p></div>
+    <div class="step"><b>2 · Contribute</b><p>Everyone pays the fixed amount each round, straight into contract escrow. No collector, no cash box.</p></div>
+    <div class="step"><b>3 · Auto-payout</b><p>When the round is complete, the contract pays the full pot to the next member in rotation.</p></div>
+    <div class="step"><b>4 · Borrow vs your future pot</b><p>Need stock money before your turn? Borrow from the pot against your upcoming payout. If you don't repay, your payout settles the loan first.</p></div>
+    <div class="step"><b>5 · Score grows</b><p>On-time contributions and repayments raise your score; defaults slash collateral and cut it. Any other contract can read it.</p></div>
+  </div>
+
+  <h2>Seeded demo circles</h2>
+  <p class="sub">Real circles created on Stellar testnet by <code>scripts/seed-demo.sh</code> — labelled seeded demo data, not real users. Names are illustrative roles.</p>
+  <div class="circles" id="circles"></div>
+
+  <h2>What if a member defaults?</h2>
+  <div class="note">That is the question every ajo member asks — so it is answered inside the product, not in a pitch deck.
+  Miss a contribution past the round deadline and anyone can call <code>slash_missed</code>: your locked collateral covers the round so the payout still happens, and your score drops 30 points.
+  Borrow and miss the loan deadline: <code>mark_default</code> cuts your score 50 points, your loan limit shrinks, and when your payout turn comes the contract settles the loan from it before you see a stroop.
+  The organiser never holds the money, so the organiser cannot run off with it.</div>
+</main>
+<footer id="footer"></footer>
+
+<script src="demo-data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@17.4.0/dist/stellar-sdk.min.js"></script>
+<script>
+const D = window.ORBITAJO_DEMO || {contractId:"(deploy pending)", circles:[], txs:{}};
+const explorer = id => "https://stellar.expert/explorer/testnet/contract/" + id;
+const txLink = h => "https://stellar.expert/explorer/testnet/tx/" + h;
+
+document.getElementById("badges").innerHTML = [
+  ["Contract", `<a href="${explorer(D.contractId)}" target="_blank" rel="noopener">${D.contractId.slice(0,8)}…${D.contractId.slice(-6)}</a>`],
+  ["Network", "Stellar testnet"],
+  ["Token", "native XLM (testnet)"],
+  ["Tests", D.testCount ? D.testCount + " passing" : "see README"],
+].map(([k,v]) => `<span class="badge">${k}: <b>${v}</b></span>`).join("");
+
+function memberRows(c){
+  return c.members.map(m => `<tr>
+    <td>${m.name}<br><span class="tag">${m.role}</span> ${m.tag?`<span class="tag ${m.tagClass||""}">${m.tag}</span>`:""}</td>
+    <td class="score ${m.score>=500?"up":"down"}">${m.score}</td>
+    <td>${m.contributed ? "✓ paid" : "—"}</td>
+    <td>${m.note||""}</td></tr>`).join("");
+}
+document.getElementById("circles").innerHTML = D.circles.map(c => `
+  <article class="circle">
+    <div class="state">${c.state}</div>
+    <h3>${c.name}</h3>
+    <div class="stats">
+      <span>Round <b>${c.round}</b></span><span>Pot <b>${c.potXlm} XLM</b></span>
+      <span>Each pays <b>${c.contributionXlm} XLM</b></span><span>Next payout <b>${c.nextPayout}</b></span>
+    </div>
+    <table><tr><th>Member</th><th>Score</th><th>This round</th><th></th></tr>${memberRows(c)}</table>
+  </article>`).join("") || "<p>No seeded data yet — run scripts/seed-demo.sh.</p>";
+
+const txRows = Object.entries(D.txs||{}).map(([k,h]) =>
+  `<div>${k}: <a href="${txLink(h)}" target="_blank" rel="noopener"><code>${h.slice(0,16)}…</code></a></div>`).join("");
+document.getElementById("footer").innerHTML =
+  `<b style="color:var(--ink)">Proof, not promises.</b> Contract <a href="${explorer(D.contractId)}" target="_blank" rel="noopener"><code>${D.contractId}</code></a>` +
+  (txRows ? `<div style="margin-top:.6rem">${txRows}</div>` : "") +
+  `<p>Seeded demo data on testnet — no real funds, no real users yet. Built for Stellar Hacks: Full Orbit.</p>`;
+
+// Live read: call the actual Soroban contract (get_circle) via RPC simulation.
+// This is a read of the deployed contract, not Horizon payments and not mock data.
+(async () => {
+  const el = document.getElementById("live-status");
+  try {
+    if (!window.StellarSdk || !D.contractId.startsWith("C")) throw new Error("sdk/contract unavailable");
+    const sdk = window.StellarSdk;
+    const server = new sdk.rpc.Server("https://soroban-testnet.stellar.org");
+    const source = new sdk.Account("GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF", "0");
+    const contract = new sdk.Contract(D.contractId);
+    const tx = new sdk.TransactionBuilder(source, { fee: "100", networkPassphrase: sdk.Networks.TESTNET })
+      .addOperation(contract.call("circle_count"))
+      .setTimeout(30).build();
+    const sim = await server.simulateTransaction(tx);
+    if (sdk.rpc.Api.isSimulationError(sim)) throw new Error(sim.error);
+    const count = sdk.scValToNative(sim.result.retval);
+    el.innerHTML = `● Live contract read: <b style="color:var(--grn)">${count} circle(s)</b> on-chain right now (Soroban RPC simulation of <code>circle_count()</code>). Seeded demo data below.`;
+  } catch (e) {
+    el.textContent = "Showing seeded testnet demo data (live contract read unavailable in this browser session — verify via the explorer links below).";
+  }
+})();
+</script>
+</body>
+</html>

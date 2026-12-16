@@ -1,0 +1,63 @@
+== Demo keys (friendbot-funded, disposable) ==
+admin    GB4WDDUPUTLKHDLOOBQ5VH4FRAB5AHXVHOTAJZTA2PS23HVJLHRISAHP
+Adaeze   GCKR46D4ZTRCAKSSED6E6QP56UYJJQROBV7TYB7LS3UUZKGJYKLOWVBD  (market trader)
+Chidi    GDLAAPNLIGTV64JQGGMLGRYBHAN4L6YXYVMH26TXQDOD426MMS7KUHAX  (dispatch rider)
+Fatima   GCSOWKFTQMXN3GCBBYHZA7NKEBX7OETR7VJXDA6BCO6246RSGGXDVJGW  (tailor)
+Emeka    GDQPMMQJST6RWAIKOSDUQKPYFUVNQKBI3Q26QIGFMFZV6Q2V2ARCQPA3  (farmer)
+Ngozi    GDXOUSKPP6VVWX4UFEG4H4F3YPAW2I2QTEDV4BZT2QSHJSLDY7SQNEGL  (hairdresser)
+== Deploying OrbitAjo to testnet ==
+CONTRACT_ID CATXPOIPVUDR3OGQMGPQMYQGHB5356GE32D45T3IQWIPAMAZGVY5AHF6
+Explorer: https://stellar.expert/explorer/testnet/contract/CATXPOIPVUDR3OGQMGPQMYQGHB5356GE32D45T3IQWIPAMAZGVY5AHF6
+== Circle A: Abuja Riders Esusu (default / slash path) ==
+Ngozi misses the round; waiting for the 30s deadline…
+Collateral slashed; payout to Chidi:
+"GDLAAPNLIGTV64JQGGMLGRYBHAN4L6YXYVMH26TXQDOD426MMS7KUHAX"
+== Circle B: Lagos Market Women Ajo (mid-rotation, mid-loan) ==
+Round 1 payout (to Adaeze):
+"GCKR46D4ZTRCAKSSED6E6QP56UYJJQROBV7TYB7LS3UUZKGJYKLOWVBD"
+Fatima borrows 15 XLM against her upcoming 40 XLM payout:
+Loan 1 approved and disbursed from escrow (mid-loan state).
+Chidi takes a smaller 5 XLM loan and repays it on time (score +25):
+Loan 2 repaid with 2% fee into the pot.
+== Circle C: Onitsha Traders Circle (forming) ==
+== Reading state back from the contract ==
+circle 1: {"collateral":"50000000","contribution":"50000000","creator":"GDLAAPNLIGTV64JQGGMLGRYBHAN4L6YXYVMH26TXQDOD426MMS7KUHAX","id":1,"member_cap":3,"members":["GDLAAPNLIGTV64JQGGMLGRYBHAN4L6YXYVMH26TXQDOD426MMS7KUHAX","GCSOWKFTQMXN3GCBBYHZA7NKEBX7OETR7VJXDA6BCO6246RSGGXDVJGW","GDXOUSKPP6VVWX4UFEG4H4F3YPAW2I2QTEDV4BZT2QSHJSLDY7SQNEGL"],"name":"Abuja Riders Esusu","payout_index":1,"pot":"0","round":2,"round_length_secs":30,"round_started_at":1797412304,"total_paid_out":"150000000"}
+circle 2: {"collateral":"100000000","contribution":"100000000","creator":"GCKR46D4ZTRCAKSSED6E6QP56UYJJQROBV7TYB7LS3UUZKGJYKLOWVBD","id":2,"member_cap":4,"members":["GCKR46D4ZTRCAKSSED6E6QP56UYJJQROBV7TYB7LS3UUZKGJYKLOWVBD","GCSOWKFTQMXN3GCBBYHZA7NKEBX7OETR7VJXDA6BCO6246RSGGXDVJGW","GDXOUSKPP6VVWX4UFEG4H4F3YPAW2I2QTEDV4BZT2QSHJSLDY7SQNEGL","GDLAAPNLIGTV64JQGGMLGRYBHAN4L6YXYVMH26TXQDOD426MMS7KUHAX"],"name":"Lagos Market Women Ajo","payout_index":1,"pot":"251000000","round":2,"round_length_secs":604800,"round_started_at":1797412349,"total_paid_out":"400000000"}
+circle 3: {"collateral":"50000000","contribution":"50000000","creator":"GDQPMMQJST6RWAIKOSDUQKPYFUVNQKBI3Q26QIGFMFZV6Q2V2ARCQPA3","id":3,"member_cap":5,"members":["GDQPMMQJST6RWAIKOSDUQKPYFUVNQKBI3Q26QIGFMFZV6Q2V2ARCQPA3","GCKR46D4ZTRCAKSSED6E6QP56UYJJQROBV7TYB7LS3UUZKGJYKLOWVBD"],"name":"Onitsha Traders Circle","payout_index":0,"pot":"0","round":1,"round_length_secs":604800,"round_started_at":1797412414,"total_paid_out":"0"}
+credit adaeze: {"contributions":2,"defaults":0,"loans_repaid":0,"loans_taken":0,"on_time_contributions":2,"score":520}
+credit chidi: {"contributions":3,"defaults":0,"loans_repaid":1,"loans_taken":1,"on_time_contributions":3,"score":555}
+credit fatima: {"contributions":3,"defaults":0,"loans_repaid":0,"loans_taken":1,"on_time_contributions":3,"score":530}
+credit emeka: {"contributions":0,"defaults":0,"loans_repaid":0,"loans_taken":0,"on_time_contributions":0,"score":500}
+credit ngozi: {"contributions":2,"defaults":0,"loans_repaid":0,"loans_taken":0,"on_time_contributions":2,"score":490}
+loan 1: {"amount":"150000000","approved":true,"borrower":"GCSOWKFTQMXN3GCBBYHZA7NKEBX7OETR7VJXDA6BCO6246RSGGXDVJGW","circle_id":2,"default_marked":false,"due_at":1797671589,"id":1,"repaid":false,"repay_amount":"153000000","requested_at":1797412389}
+wrote frontend/demo-data.js
+== Transactions ==
+TX deploy 9ffbe18aa3edbc6ce17366df3a67006b1af4f16d1250c7a25afa444a537c8dd0
+TX create_circle f40a6bead7ea7d70fe1330be0e884856feefed0de10e2abfc9cc79262d2845a1
+TX join_circle 499d311559caccb1f98714e8a966419d08781ae687e539b38ebb8148d964a49a
+TX join_circle 06fc6826a2a1ff2391def8fc6e5812ae47a1cbf8d6689de5b1feeba44e94225d
+TX contribute d16c3e82c03a95854f2123a185be2e5e626ff41c8629731b4fbfb20db1988b28
+TX contribute 85fdb1aa07c64e8073c482941dbed0857dc6148cc3f5e6230864439ede10779d
+TX slash_missed 521fd03d4766c2daa50d6108dbd7af877181f69268f8e4a98d7c496828809d3b
+TX payout_next 3db22756d728b79185692a7dc21004ebc81c696651b88ca89dde0a365f60d785
+TX create_circle 6d325318e4cb16248503aa8bd37064c742db451d52d4f5a39bd71ec559eabe73
+TX join_circle f7982dc5dbbe78e58273b99c69565a34b825d1e06b24de448c4e9daa2cac630d
+TX join_circle 0d0a75838a6252bbd2af6679929ea159faeed0f042a8495a40cfa1b139da682c
+TX join_circle 0a582c6fb603137a64b4ade131c529f4f53d63eb5393be9539226751e686d34a
+TX contribute 74bde361e5cd65b41c4a1ce9eb24d9d03ca3baca2aa66265f2675f07e7866921
+TX contribute 777502685908c2c31f84e0c4cba17a9096da9f29c8a01ddf5fdd7574857f95f4
+TX contribute 64ea176b8a2348d214294c007155e02c10ebd4a90b19c29439d3d63778ad7371
+TX contribute 879317ee911baa13497eebe3eb8c40b0459d2f69b2318f2491c1e10f5840c6e8
+TX payout_next 6f29d7446de20b2e71bb9ed0ae50e49287c707a734a3942aa0b8b9fb59e58763
+TX contribute e86dae9c81488c16c3721e123f63cfe64c539d187d440a2c73b13a6ad561cb94
+TX contribute 35b7a9c4082e1542b4523633b593282f1af3d6c6f703311013445192f62f717f
+TX contribute 68253502743b4e2fb0bd3a4b3fe8da1eb3cde2c16471b289ff273323b90af29f
+TX contribute 0974ed201e1d093b8912e2442acbef863d2023ed690566267c0d2277f54f2175
+TX request_loan b9a403e93771763ee5e87efe346c51e1f48b0c6d6a1743c4999430568e0fecf5
+TX approve_loan 3febcfa2ba9ee4263c7e168ced65431413a874b324de7bfd7caeece711513053
+TX request_loan b66922b68074d627911f29c0af6dbedab8ef2fdc46f56f3c3b56c4303813ec34
+TX approve_loan 245068516595f3a408f603104c6a7ec81b6113156c4b3f7394920058e2f7e6ba
+TX repay_loan b4304f0cbf39f4b577fd88ea8b3a07d1631631ed624489826eee3cd3bcb8c54c
+TX create_circle eee40a49eee26dd8dbbe24b805a19dffb2e3879582772701e12be83769470171
+TX join_circle 375c21fc147692a54b4c0a123ca8ec2a6be83f640cba78a8677d906f208cc5c1
+Done. Serve the front end:  python3 -m http.server 8000 --directory frontend
