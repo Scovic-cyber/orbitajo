@@ -22,7 +22,8 @@ No code predates the hackathon; nothing was reused from a previous project.
 | Loan repaid tx | [`b4304f0cbf39f4b577fd88ea8b3a07d1631631ed624489826eee3cd3bcb8c54c`](https://stellar.expert/explorer/testnet/tx/b4304f0cbf39f4b577fd88ea8b3a07d1631631ed624489826eee3cd3bcb8c54c) |
 | Collateral slashed tx | [`521fd03d4766c2daa50d6108dbd7af877181f69268f8e4a98d7c496828809d3b`](https://stellar.expert/explorer/testnet/tx/521fd03d4766c2daa50d6108dbd7af877181f69268f8e4a98d7c496828809d3b) |
 | Tests | **10 unit tests passing** (`cargo test`) |
-| Live demo | _[BLANK: hosted frontend URL — generated when the static site is published]_ |
+| Live demo | [https://scovic-cyber.github.io/orbitajo/](https://scovic-cyber.github.io/orbitajo/) |
+| Repo | [https://github.com/Scovic-cyber/orbitajo](https://github.com/Scovic-cyber/orbitajo) |
 | Demo video | _[BLANK: YouTube embed — recorded after the judge path below is verified]_ |
 
 Full seed run with every transaction hash: [`docs/seed-run.log`](docs/seed-run.log).

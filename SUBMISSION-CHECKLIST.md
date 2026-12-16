@@ -9,15 +9,15 @@ Judging: Working product 30 · Innovation 25 · Market fit 25 · Code quality 20
 |---|---|---|
 | Registered on DoraHacks | Michael, 16 Dec 2026, Scovicboiy@gmail.com | ✅ done |
 | One project per person | OrbitAjo only (ajo + loan escrow + score merged) | ✅ |
-| Public open-source repo, full source | This directory; push under GitHub Scovic-cyber | ⏳ **BLANK: repo URL — needs Michael's GitHub push** |
+| Public open-source repo, full source | https://github.com/Scovic-cyber/orbitajo | ✅ pushed 16 Dec 2026 |
 | Clear README | `README.md` (proof table first, quickstart, formula, honesty table, limitations) | ✅ |
 | Runs on Stellar testnet/mainnet | Testnet contract `CATXPOIPVUDR3OGQMGPQMYQGHB5356GE32D45T3IQWIPAMAZGVY5AHF6` | ✅ deployed |
 | Contract IDs / tx hashes | README proof table + `docs/seed-run.log` | ✅ |
 | Judge run instructions from fresh clone | README quickstart + `make demo` (one command) | ✅ fresh-clone audit 16 Dec 2026: clone 0.1s + `cargo test` 3m26s (10/10) + `make demo` 4m58s = ~8m24s total on this VM (warm cargo registry; cold cache adds download time) |
 | Seeded demo data with expected results | 3 circles, 5 members, README expected scores/pots | ✅ verified against on-chain readback |
 | Demo video (optional, include anyway) | Script in `docs/demo-video-script.md` | ⏳ **BLANK: record + YouTube embed** |
-| Live demo link | `frontend/` static site | ⏳ **BLANK: host it (GitHub Pages/Vercel) and paste URL** |
-| BUIDL text | `BUIDL.md` paste-ready | ✅ (fill 3 blanks at submit) |
+| Live demo link | https://scovic-cyber.github.io/orbitajo/ (GitHub Pages) | ✅ live 16 Dec 2026 |
+| BUIDL text | `BUIDL.md` paste-ready | ✅ (fill demo-video blank at submit) |
 | Submit BUIDL before deadline | DoraHacks Submit Build | ⏳ Michael submits, target 28 Dec |
 | KYC + Stellar wallet if wins | Didit ID + wallet address | ⏳ only if placed |
 

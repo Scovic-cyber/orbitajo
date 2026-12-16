@@ -13,11 +13,11 @@ Ajo with built-in credit: a rotating savings circle on Stellar where the
 contract holds the pot, members borrow against their upcoming payout, and
 every on-time contribution builds a portable on-chain credit score.
 
-**Live demo:** _[BLANK: hosted frontend URL]_
+**Live demo:** https://scovic-cyber.github.io/orbitajo/
 **Demo video:** _[BLANK: YouTube embed]_
 **Contract (testnet):** `CATXPOIPVUDR3OGQMGPQMYQGHB5356GE32D45T3IQWIPAMAZGVY5AHF6`
 https://stellar.expert/explorer/testnet/contract/CATXPOIPVUDR3OGQMGPQMYQGHB5356GE32D45T3IQWIPAMAZGVY5AHF6
-**Repo:** _[BLANK: public GitHub URL under Scovic-cyber]_
+**Repo:** https://github.com/Scovic-cyber/orbitajo
 
 ### The problem
 
