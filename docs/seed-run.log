@@ -32,7 +32,7 @@ credit ngozi: {"contributions":2,"defaults":0,"loans_repaid":0,"loans_taken":0,"
 loan 1: {"amount":"150000000","approved":true,"borrower":"GCSOWKFTQMXN3GCBBYHZA7NKEBX7OETR7VJXDA6BCO6246RSGGXDVJGW","circle_id":2,"default_marked":false,"due_at":1797671589,"id":1,"repaid":false,"repay_amount":"153000000","requested_at":1797412389}
 wrote frontend/demo-data.js
 == Transactions ==
-TX deploy 9ffbe18aa3edbc6ce17366df3a67006b1af4f16d1250c7a25afa444a537c8dd0
+TX deploy d985e11b3c85d9a7b71f1b735c0f79bd1bcda882f7b5e6d74efa381f37dc8e89
 TX create_circle f40a6bead7ea7d70fe1330be0e884856feefed0de10e2abfc9cc79262d2845a1
 TX join_circle 499d311559caccb1f98714e8a966419d08781ae687e539b38ebb8148d964a49a
 TX join_circle 06fc6826a2a1ff2391def8fc6e5812ae47a1cbf8d6689de5b1feeba44e94225d

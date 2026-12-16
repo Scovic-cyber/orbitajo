@@ -4,7 +4,7 @@ window.ORBITAJO_DEMO = {
   "contractId": "CATXPOIPVUDR3OGQMGPQMYQGHB5356GE32D45T3IQWIPAMAZGVY5AHF6",
   "testCount": 10,
   "txs": {
-    "deploy": "9ffbe18aa3edbc6ce17366df3a67006b1af4f16d1250c7a25afa444a537c8dd0",
+    "deploy": "d985e11b3c85d9a7b71f1b735c0f79bd1bcda882f7b5e6d74efa381f37dc8e89",
     "create_circle": "f40a6bead7ea7d70fe1330be0e884856feefed0de10e2abfc9cc79262d2845a1",
     "join_circle": "499d311559caccb1f98714e8a966419d08781ae687e539b38ebb8148d964a49a",
     "contribute": "d16c3e82c03a95854f2123a185be2e5e626ff41c8629731b4fbfb20db1988b28",

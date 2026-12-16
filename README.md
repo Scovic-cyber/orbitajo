@@ -14,7 +14,8 @@ No code predates the hackathon; nothing was reused from a previous project.
 |---|---|
 | Contract | [`CATXPOIPVUDR3OGQMGPQMYQGHB5356GE32D45T3IQWIPAMAZGVY5AHF6`](https://stellar.expert/explorer/testnet/contract/CATXPOIPVUDR3OGQMGPQMYQGHB5356GE32D45T3IQWIPAMAZGVY5AHF6) |
 | Network / token | Stellar testnet · native XLM asset contract `CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC` |
-| Deploy tx | [`9ffbe18aa3edbc6ce17366df3a67006b1af4f16d1250c7a25afa444a537c8dd0`](https://stellar.expert/explorer/testnet/tx/9ffbe18aa3edbc6ce17366df3a67006b1af4f16d1250c7a25afa444a537c8dd0) |
+| Deploy tx | [`d985e11b3c85d9a7b71f1b735c0f79bd1bcda882f7b5e6d74efa381f37dc8e89`](https://stellar.expert/explorer/testnet/tx/d985e11b3c85d9a7b71f1b735c0f79bd1bcda882f7b5e6d74efa381f37dc8e89) |
+| Wasm SHA-256 | `9ffbe18aa3edbc6ce17366df3a67006b1af4f16d1250c7a25afa444a537c8dd0` (byte-identical to `stellar contract fetch` of the deployed contract) |
 | Contribute tx | [`d16c3e82c03a95854f2123a185be2e5e626ff41c8629731b4fbfb20db1988b28`](https://stellar.expert/explorer/testnet/tx/d16c3e82c03a95854f2123a185be2e5e626ff41c8629731b4fbfb20db1988b28) |
 | Payout tx | [`3db22756d728b79185692a7dc21004ebc81c696651b88ca89dde0a365f60d785`](https://stellar.expert/explorer/testnet/tx/3db22756d728b79185692a7dc21004ebc81c696651b88ca89dde0a365f60d785) |
 | Loan approved (escrow disbursal) tx | [`3febcfa2ba9ee4263c7e168ced65431413a874b324de7bfd7caeece711513053`](https://stellar.expert/explorer/testnet/tx/3febcfa2ba9ee4263c7e168ced65431413a874b324de7bfd7caeece711513053) |

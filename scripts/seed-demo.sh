@@ -53,7 +53,7 @@ invoke() {
   out="$("$STELLAR" contract invoke --id "$CONTRACT_ID" --source "$src" \
         "${NET_ARGS[@]}" -- "$@" 2>"$LOG.err")"
   local hash
-  hash="$(grep -oE '[0-9a-f]{64}' "$LOG.err" | head -1 || true)"
+  hash="$(grep -oE '[0-9a-f]{64}' "$LOG.err" | tail -1 || true)"
   echo "TX $1 ${hash:-unknown}" >> "$LOG"
   echo "$out"
 }
@@ -77,7 +77,7 @@ if [ -z "${CONTRACT_ID:-}" ]; then
     --wasm target/wasm32v1-none/release/orbitajo.wasm \
     --source orbitajo-admin "${NET_ARGS[@]}" \
     -- --admin "$ADMIN" --token "$NATIVE_SAC" 2>"$LOG.err")"
-  echo "TX deploy $(grep -oE '[0-9a-f]{64}' "$LOG.err" | head -1 || true)" >> "$LOG"
+  echo "TX deploy $(grep -oE '[0-9a-f]{64}' "$LOG.err" | tail -1 || true)" >> "$LOG"
 fi
 echo "CONTRACT_ID $CONTRACT_ID"
 echo "Explorer: https://stellar.expert/explorer/testnet/contract/$CONTRACT_ID"
